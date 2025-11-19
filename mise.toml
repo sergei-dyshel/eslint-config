@@ -1,0 +1,11 @@
+[env]
+MISE_EXPERIMENTAL = 1
+
+[task_config]
+includes = [
+    '../prettier-config/mise.tasks.toml'
+]
+
+[tasks.build]
+run = 'eslint-config-prettier index.js'
+

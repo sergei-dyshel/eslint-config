@@ -1,0 +1,7 @@
+#:schema https://mise.jdx.dev/schema/mise-task.json
+
+[lint]
+run = 'eslint --max-warnings=0 .'
+
+[lint-fix]
+run = {task = 'lint --fix'}
