@@ -5,3 +5,4 @@ run = 'eslint --max-warnings=0 .'
 
 [lint-fix]
 run = {task = 'lint --fix'}
+depends_post = ['format-write']
