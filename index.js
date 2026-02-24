@@ -2,7 +2,6 @@
 
 import eslint from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
-import eslintPluginExportScope from "eslint-plugin-export-scope";
 import eslintPluginImportAccess from "eslint-plugin-import-access/flat-config";
 import jsdoc from "eslint-plugin-jsdoc";
 import eslintPluginNoRelativeImportPaths from "eslint-plugin-no-relative-import-paths";
@@ -20,8 +19,8 @@ export default tseslint.config(
   ...tseslint.configs.stylisticTypeChecked,
   jsdoc.configs["flat/recommended-typescript"],
   // @ts-ignore
+  // eslintPluginExportScope.configs.flatConfigRecommended,
   eslintConfigPrettier,
-  eslintPluginExportScope.configs.flatConfigRecommended,
   {
     ignores: ["out/", "dist/", ".ts-node/", "eslint.config.mjs"],
   },
