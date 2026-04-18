@@ -104,6 +104,14 @@ export default tseslint.config(
         off,
         { allowSameFolder: true, rootDir: ".", prefix: "" },
       ],
+
+      "@typescript-eslint/no-extraneous-class": [
+        warn,
+        {
+          // "@Commands." decorator is used on class with static commands
+          allowWithDecorator: true,
+        },
+      ],
     },
   },
 );
