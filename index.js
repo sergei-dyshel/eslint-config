@@ -11,7 +11,6 @@ import tseslint from "typescript-eslint";
 const off = "off";
 const never = "never";
 const warn = "warn";
-const always = "always";
 
 export default tseslint.config(
   eslint.configs.recommended,
@@ -47,10 +46,7 @@ export default tseslint.config(
       // ESLint core rules
       // ──────────────────────────────────────────────────────────
 
-      "arrow-body-style": [warn, "as-needed"],
-      "no-empty": [warn, { allowEmptyCatch: true }],
       "no-inner-declarations": off,
-      "no-mixed-spaces-and-tabs": [warn, "smart-tabs"],
 
       // ──────────────────────────────────────────────────────────
       // @typescript-eslint
@@ -60,9 +56,6 @@ export default tseslint.config(
       "@typescript-eslint/array-type": [off],
       "@typescript-eslint/ban-ts-comment": [warn, { "ts-expect-error": false }],
       "@typescript-eslint/ban-types": off,
-      "@typescript-eslint/consistent-type-imports": [warn, { fixStyle: "inline-type-imports" }],
-      // Require .toString() to only be called on objects which provide useful information when stringified.
-      "@typescript-eslint/no-base-to-string": warn,
       // allow arrow functions returning void expression
       "@typescript-eslint/no-confusing-void-expression": [warn, { ignoreArrowShorthand: true }],
       "@typescript-eslint/no-empty-function": [
@@ -77,7 +70,6 @@ export default tseslint.config(
           allowWithDecorator: true,
         },
       ],
-      "@typescript-eslint/no-import-type-side-effects": warn,
       "@typescript-eslint/no-namespace": off,
       "@typescript-eslint/no-non-null-assertion": off,
       "@typescript-eslint/no-unused-vars": [
@@ -89,7 +81,6 @@ export default tseslint.config(
         warn,
         { allowAny: true, allowNumber: true, allowArray: true },
       ],
-      "@typescript-eslint/switch-exhaustiveness-check": warn,
       // do not complaint about unbound static methods
       "@typescript-eslint/unbound-method": [warn, { ignoreStatic: true }],
 
