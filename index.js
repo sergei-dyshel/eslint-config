@@ -2,6 +2,7 @@
 
 import eslint from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
+import eslintImportPlugin from "eslint-plugin-import";
 import eslintPluginImportAccess from "eslint-plugin-import-access/flat-config";
 import jsdoc from "eslint-plugin-jsdoc";
 import eslintPluginNoRelativeImportPaths from "eslint-plugin-no-relative-import-paths";
@@ -19,6 +20,7 @@ export default tseslint.config(
   jsdoc.configs["flat/recommended-typescript"],
   // @ts-ignore
   // eslintPluginExportScope.configs.flatConfigRecommended,
+  eslintImportPlugin.flatConfigs.recommended,
   eslintConfigPrettier,
   {
     ignores: ["out/", "dist/", ".ts-node/", "eslint.config.mjs"],
@@ -97,6 +99,15 @@ export default tseslint.config(
       "jsdoc/require-returns": off,
       "jsdoc/require-yields": off,
       "jsdoc/tag-lines": [warn, "never", { startLines: 1 }],
+
+      // ──────────────────────────────────────────────────────────
+      // import
+      // ──────────────────────────────────────────────────────────
+
+      // we are re-exporting a lot in qcfg-js-node
+      "import/export": off,
+      "import/no-duplicates": off,
+      "import/no-unresolved": off,
 
       // ──────────────────────────────────────────────────────────
       // export-scope
