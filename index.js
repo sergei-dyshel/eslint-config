@@ -10,7 +10,6 @@ import "eslint-plugin-only-warn";
 import tseslint from "typescript-eslint";
 
 const off = "off";
-const never = "never";
 const warn = "warn";
 
 export default tseslint.config(
@@ -21,9 +20,11 @@ export default tseslint.config(
   // @ts-ignore
   // eslintPluginExportScope.configs.flatConfigRecommended,
   eslintImportPlugin.flatConfigs.recommended,
+
+  // prettier must be last one because it disables conflicting rules from other plugins
   eslintConfigPrettier,
   {
-    ignores: ["out/", "dist/", ".ts-node/", "eslint.config.mjs"],
+    ignores: ["out/", "dist/", ".ts-node/", "eslint.config.mjs", "vscode.proposed.*.d.ts"],
   },
   {
     plugins: {
@@ -62,18 +63,27 @@ export default tseslint.config(
       "@typescript-eslint/no-confusing-void-expression": [warn, { ignoreArrowShorthand: true }],
       "@typescript-eslint/no-empty-function": [
         warn,
-        { allow: ["private-constructors", "protected-constructors", "overrideMethods"] },
+        {
+          allow: [
+            "arrowFunctions",
+            "private-constructors",
+            "protected-constructors",
+            "overrideMethods",
+          ],
+        },
       ],
       "@typescript-eslint/no-explicit-any": off,
       "@typescript-eslint/no-extraneous-class": [
         warn,
         {
+          allowEmpty: true,
           // "@Commands." decorator is used on class with static commands
           allowWithDecorator: true,
         },
       ],
       "@typescript-eslint/no-namespace": off,
       "@typescript-eslint/no-non-null-assertion": off,
+      "@typescript-eslint/prefer-literal-enum-member": [warn, { allowBitwiseExpressions: true }],
       "@typescript-eslint/no-unused-vars": [
         warn,
         { varsIgnorePattern: "^_.*", argsIgnorePattern: "^_.*" },
