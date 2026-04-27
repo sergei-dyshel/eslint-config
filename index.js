@@ -5,35 +5,44 @@ import eslintConfigPrettier from "eslint-config-prettier";
 import eslintImportPlugin from "eslint-plugin-import";
 import eslintPluginImportAccess from "eslint-plugin-import-access/flat-config";
 import jsdoc from "eslint-plugin-jsdoc";
-import eslintPluginNoRelativeImportPaths from "eslint-plugin-no-relative-import-paths";
 import "eslint-plugin-only-warn";
+import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 const off = "off";
 const warn = "warn";
 
-export default tseslint.config(
-  eslint.configs.recommended,
-  ...tseslint.configs.strictTypeChecked,
-  ...tseslint.configs.stylisticTypeChecked,
-  jsdoc.configs["flat/recommended-typescript"],
-  // @ts-ignore
-  // eslintPluginExportScope.configs.flatConfigRecommended,
-  eslintImportPlugin.flatConfigs.recommended,
+export default defineConfig([
+  globalIgnores([
+    "index.js",
+    "out/",
+    "dist/",
+    ".ts-node/",
+    "prettier.config.mjs",
+    "eslint.config.mjs",
+    "vscode.proposed.*.d.ts",
+  ]),
+  {
+    extends: [
+      eslint.configs.recommended,
+      tseslint.configs.strictTypeChecked,
+      tseslint.configs.stylisticTypeChecked,
+      // @ts-ignore
+      jsdoc.configs["flat/recommended-typescript"],
+      // @ts-ignore
+      // eslintPluginExportScope.configs.flatConfigRecommended,
+      eslintImportPlugin.flatConfigs.recommended,
 
-  // prettier must be last one because it disables conflicting rules from other plugins
-  eslintConfigPrettier,
-  {
-    ignores: ["out/", "dist/", ".ts-node/", "eslint.config.mjs", "vscode.proposed.*.d.ts"],
-  },
-  {
+      // prettier must be last one because it disables conflicting rules from other plugins
+      eslintConfigPrettier,
+    ],
     plugins: {
       "@typescript-eslint": tseslint.plugin,
-      jsdoc: jsdoc,
+      // @ts-ignore
+      jsdoc,
       // TODO: remove ts-ignore after https://github.com/uhyo/eslint-plugin-import-access/issues/49
       // @ts-ignore
       "import-access": eslintPluginImportAccess,
-      "no-relative-import-paths": eslintPluginNoRelativeImportPaths,
     },
     languageOptions: {
       parser: tseslint.parser,
@@ -84,6 +93,8 @@ export default tseslint.config(
       "@typescript-eslint/no-namespace": off,
       "@typescript-eslint/no-non-null-assertion": off,
       "@typescript-eslint/prefer-literal-enum-member": [warn, { allowBitwiseExpressions: true }],
+      // this rule prohibits use of Function as type
+      "@typescript-eslint/no-unsafe-function-type": off,
       "@typescript-eslint/no-unused-vars": [
         warn,
         { varsIgnorePattern: "^_.*", argsIgnorePattern: "^_.*" },
@@ -120,27 +131,10 @@ export default tseslint.config(
       "import/no-unresolved": off,
 
       // ──────────────────────────────────────────────────────────
-      // export-scope
-      // ──────────────────────────────────────────────────────────
-
-      // TODO: triggers false positives https://github.com/A-Shleifman/eslint-plugin-export-scope/issues/9
-      "export-scope/no-imports-outside-export-scope": [off],
-
-      // ──────────────────────────────────────────────────────────
       // import-access
       // ──────────────────────────────────────────────────────────
 
       "import-access/jsdoc": [warn],
-
-      // ──────────────────────────────────────────────────────────
-      // no-relative-import-paths
-      // ──────────────────────────────────────────────────────────
-
-      // TODO: turning this on causes esbuild failuer and tsc --build failures
-      "no-relative-import-paths/no-relative-import-paths": [
-        off,
-        { allowSameFolder: true, rootDir: ".", prefix: "" },
-      ],
     },
   },
-);
+]);
