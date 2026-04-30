@@ -68,6 +68,8 @@ export default defineConfig([
       "@typescript-eslint/array-type": [off],
       "@typescript-eslint/ban-ts-comment": [warn, { "ts-expect-error": false }],
       "@typescript-eslint/ban-types": off,
+      // detect imports that can be converted to type imports
+      "@typescript-eslint/consistent-type-imports": warn,
       // allow arrow functions returning void expression
       "@typescript-eslint/no-confusing-void-expression": [warn, { ignoreArrowShorthand: true }],
       "@typescript-eslint/no-empty-function": [
@@ -90,6 +92,8 @@ export default defineConfig([
           allowWithDecorator: true,
         },
       ],
+      // enforce "import type ...""
+      "@typescript-eslint/no-import-type-side-effects": warn,
       "@typescript-eslint/no-namespace": off,
       "@typescript-eslint/no-non-null-assertion": off,
       "@typescript-eslint/prefer-literal-enum-member": [warn, { allowBitwiseExpressions: true }],
