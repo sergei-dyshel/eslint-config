@@ -64,6 +64,15 @@ export default defineConfig([
       // @typescript-eslint
       // ──────────────────────────────────────────────────────────
 
+      // TODO: enable eslint rules not in recommended config
+      // "@typescript-eslint/prefer-readonly": warn,
+      // "@typescript-eslint/switch-exhaustiveness-check": warn,
+      // https://typescript-eslint.io/rules/no-unused-private-class-members/
+      // https://typescript-eslint.io/rules/no-unnecessary-qualifier/
+      // https://typescript-eslint.io/rules/no-unnecessary-parameter-property-assignment/
+      // https://typescript-eslint.io/rules/no-shadow/
+      // https://typescript-eslint.io/rules/no-meaningless-void-operator/
+
       // TODO: consider enforcing common style for Array<T> vs T[]
       "@typescript-eslint/array-type": [off],
       "@typescript-eslint/ban-ts-comment": [warn, { "ts-expect-error": false }],
