@@ -67,7 +67,6 @@ export default defineConfig([
       // TODO: enable eslint rules not in recommended config
       // "@typescript-eslint/switch-exhaustiveness-check": warn,
       // https://typescript-eslint.io/rules/no-shadow/
-      // https://typescript-eslint.io/rules/no-meaningless-void-operator/
 
       // TODO: consider enforcing common style for Array<T> vs T[]
       "@typescript-eslint/array-type": [off],
@@ -99,6 +98,7 @@ export default defineConfig([
       ],
       // enforce "import type ...""
       "@typescript-eslint/no-import-type-side-effects": warn,
+      "@typescript-eslint/no-meaningless-void-operator": warn,
       "@typescript-eslint/no-namespace": off,
       "@typescript-eslint/no-non-null-assertion": off,
       "@typescript-eslint/no-unnecessary-parameter-property-assignment": warn,
