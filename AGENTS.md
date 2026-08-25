@@ -10,7 +10,7 @@ For monorepo-wide instructions, see the root [AGENTS.md](../../AGENTS.md). Also 
 
 `@sergei-dyshel/eslint-config` — shared ESLint flat config used by all packages in the monorepo. Consumed by importing from this package in each package's `eslint.config.mjs`.
 
-Key plugins: `typescript-eslint`, `eslint-plugin-import`, `eslint-plugin-import-access`, `eslint-plugin-jsdoc`, `eslint-config-prettier`, `eslint-plugin-only-warn`.
+Several ESLint plugins are wired in (`typescript-eslint`, for example) — `index.js` is the authoritative list.
 
 ## Mise tasks
 
