@@ -66,7 +66,6 @@ export default defineConfig([
 
       // TODO: enable eslint rules not in recommended config
       // "@typescript-eslint/switch-exhaustiveness-check": warn,
-      // https://typescript-eslint.io/rules/no-unnecessary-parameter-property-assignment/
       // https://typescript-eslint.io/rules/no-shadow/
       // https://typescript-eslint.io/rules/no-meaningless-void-operator/
 
@@ -102,6 +101,7 @@ export default defineConfig([
       "@typescript-eslint/no-import-type-side-effects": warn,
       "@typescript-eslint/no-namespace": off,
       "@typescript-eslint/no-non-null-assertion": off,
+      "@typescript-eslint/no-unnecessary-parameter-property-assignment": warn,
       "@typescript-eslint/no-unnecessary-qualifier": warn,
       "@typescript-eslint/prefer-literal-enum-member": [warn, { allowBitwiseExpressions: true }],
       "@typescript-eslint/prefer-readonly": warn,
