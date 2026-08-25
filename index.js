@@ -64,10 +64,6 @@ export default defineConfig([
       // @typescript-eslint
       // ──────────────────────────────────────────────────────────
 
-      // TODO: enable eslint rules not in recommended config
-      // "@typescript-eslint/switch-exhaustiveness-check": warn,
-      // https://typescript-eslint.io/rules/no-shadow/
-
       // TODO: consider enforcing common style for Array<T> vs T[]
       "@typescript-eslint/array-type": [off],
       "@typescript-eslint/ban-ts-comment": [warn, { "ts-expect-error": false }],
@@ -115,6 +111,11 @@ export default defineConfig([
       "@typescript-eslint/restrict-template-expressions": [
         warn,
         { allowAny: true, allowNumber: true, allowArray: true },
+      ],
+      "@typescript-eslint/switch-exhaustiveness-check": [
+        warn,
+        /** Allow "defualt" case to make switch exhaustive */
+        { considerDefaultExhaustiveForUnions: true },
       ],
       // do not complaint about unbound static methods
       "@typescript-eslint/unbound-method": [warn, { ignoreStatic: true }],
