@@ -65,7 +65,6 @@ export default defineConfig([
       // ──────────────────────────────────────────────────────────
 
       // TODO: enable eslint rules not in recommended config
-      // "@typescript-eslint/prefer-readonly": warn,
       // "@typescript-eslint/switch-exhaustiveness-check": warn,
       // https://typescript-eslint.io/rules/no-unused-private-class-members/
       // https://typescript-eslint.io/rules/no-unnecessary-qualifier/
@@ -106,6 +105,7 @@ export default defineConfig([
       "@typescript-eslint/no-namespace": off,
       "@typescript-eslint/no-non-null-assertion": off,
       "@typescript-eslint/prefer-literal-enum-member": [warn, { allowBitwiseExpressions: true }],
+      "@typescript-eslint/prefer-readonly": warn,
       // this rule prohibits use of Function as type
       "@typescript-eslint/no-unsafe-function-type": off,
       "@typescript-eslint/no-unused-vars": [
