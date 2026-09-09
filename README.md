@@ -1,1 +1,1 @@
-Shared base ESlint config used for my projects.
+# Shared base ESlint config used for my projects
