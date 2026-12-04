@@ -140,6 +140,15 @@ export default defineConfig([
 
       // we are re-exporting a lot in qcfg-js-node
       "import/export": off,
+
+      /**
+       * TypeScript reports a missing export itself, while this rule reports type-only exports as
+       * missing and checks a workspace package against its build output.
+       *
+       * TODO: extend `eslintImportPlugin.flatConfigs.typescript`, which turns this rule off and
+       * lets the plugin resolve TypeScript files.
+       */
+      "import/named": off,
       "import/no-duplicates": off,
       "import/no-unresolved": off,
 
