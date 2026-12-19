@@ -58,6 +58,15 @@ export default defineConfig([
       // ESLint core rules
       // ──────────────────────────────────────────────────────────
 
+      // methods whose signature a base class or an interface fixes cannot drop `this`
+      "class-methods-use-this": [
+        warn,
+        {
+          enforceForClassFields: false,
+          ignoreClassesWithImplements: "all",
+          ignoreOverrideMethods: true,
+        },
+      ],
       "no-inner-declarations": off,
 
       // ──────────────────────────────────────────────────────────
