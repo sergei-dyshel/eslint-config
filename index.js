@@ -119,7 +119,13 @@ export default defineConfig([
       // which types are allowed in template expressions
       "@typescript-eslint/restrict-template-expressions": [
         warn,
-        { allowAny: true, allowNumber: true, allowArray: true },
+        {
+          allowAny: true,
+          allowNumber: true,
+          allowArray: true,
+          // replaces the default list, which allows `Error`, `URL` and `URLSearchParams`
+          allow: [{ from: "package", name: "Uri", package: "vscode" }],
+        },
       ],
       "@typescript-eslint/switch-exhaustiveness-check": [
         warn,
