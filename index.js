@@ -6,6 +6,7 @@ import eslintImportPlugin from "eslint-plugin-import";
 import eslintPluginImportAccess from "eslint-plugin-import-access/flat-config";
 import jsdoc from "eslint-plugin-jsdoc";
 import "eslint-plugin-only-warn";
+import eslintPluginUnicorn from "eslint-plugin-unicorn";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
@@ -32,6 +33,7 @@ export default defineConfig([
       // @ts-ignore
       // eslintPluginExportScope.configs.flatConfigRecommended,
       eslintImportPlugin.flatConfigs.recommended,
+      eslintPluginUnicorn.configs.recommended,
 
       // prettier must be last one because it disables conflicting rules from other plugins
       eslintConfigPrettier,
@@ -116,6 +118,7 @@ export default defineConfig([
         warn,
         { varsIgnorePattern: "^_.*", argsIgnorePattern: "^_.*" },
       ],
+      "@typescript-eslint/require-array-sort-compare": warn,
       // which types are allowed in template expressions
       "@typescript-eslint/restrict-template-expressions": [
         warn,
@@ -172,6 +175,74 @@ export default defineConfig([
       // ──────────────────────────────────────────────────────────
 
       "import-access/jsdoc": [warn],
+
+      // ──────────────────────────────────────────────────────────
+      // unicorn
+      // ──────────────────────────────────────────────────────────
+
+      "unicorn/catch-error-name": [
+        warn,
+        {
+          name: "err",
+        },
+      ],
+      "unicorn/consistent-boolean-name": off,
+      "unicorn/consistent-class-member-order": off,
+      // `&&` joins boolean conditions only and never produces a value, so spread with a ternary
+      "unicorn/consistent-conditional-object-spread": [warn, "ternary"],
+      // locality and a narrow scope matter more than the cost of creating the function
+      "unicorn/consistent-function-scoping": off,
+      "unicorn/filename-case": [warn, { case: "kebabCase" }],
+      "unicorn/import-style": [
+        warn,
+        {
+          styles: {
+            // the rule strips the `node:` prefix before looking up a module
+            path: { named: true, namespace: true },
+          },
+        },
+      ],
+      "unicorn/max-nested-calls": off,
+      // too aggressive
+      "unicorn/name-replacements": off,
+      "unicorn/no-array-callback-reference": off,
+      // will refactor this one day
+      "unicorn/no-array-reduce": off,
+      "unicorn/no-asterisk-prefix-in-documentation-comments": off,
+      "unicorn/no-await-expression-member": off,
+      // too strict: most such breaks read fine, and avoiding them takes complex refactoring
+      "unicorn/no-break-in-nested-loop": off,
+      "unicorn/no-immediate-mutation": off,
+      // reports false positives, such as the escapes in tests
+      "unicorn/no-magic-escape-sequences": off,
+      "unicorn/no-non-function-verb-prefix": off,
+      // we do use `null` with meaning different from `undefined`
+      "unicorn/no-null": off,
+      "unicorn/no-top-level-assignment-in-function": off,
+      // flags `workspace.workspaceFolders ?? []` in loop headers
+      "unicorn/no-unreadable-for-of-expression": off,
+      // triggers on `return undefined;`
+      "unicorn/no-useless-undefined": off,
+      // do not enforce having group separators
+      // (grepping for number will not work as expected)
+      "unicorn/numeric-separators-style": [warn, { onlyIfContainsSeparator: true }],
+      // too strict, and reports mostly false positives
+      "unicorn/prefer-await": off,
+      // a proxy module imports the symbols of a package and re-exports them in a separate
+      // statement, so that it can also use them
+      "unicorn/prefer-export-from": off,
+      // rule doesn't take vscode EventEmitter into account
+      "unicorn/prefer-event-target": off,
+      // detection of an options parameter is unreliable
+      "unicorn/prefer-options-parameter": off,
+      // sometimes using \\ is shorter
+      "unicorn/prefer-string-raw": off,
+      // TODO: consider re-enabling, it reports many more cases since unicorn 81
+      "unicorn/prefer-ternary": off,
+      // the typed @typescript-eslint/require-array-sort-compare is more accurate
+      "unicorn/require-array-sort-compare": off,
+      "unicorn/single-line-block-comment-style": off,
+      "unicorn/switch-case-braces": off,
     },
   },
 ]);
