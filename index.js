@@ -70,6 +70,7 @@ export default defineConfig([
           ignoreOverrideMethods: true,
         },
       ],
+      "max-lines-per-function": [warn, { max: 100, skipBlankLines: true, skipComments: true }],
       "no-inner-declarations": off,
 
       // ──────────────────────────────────────────────────────────
@@ -236,6 +237,13 @@ export default defineConfig([
       "unicorn/require-array-sort-compare": off,
       "unicorn/single-line-block-comment-style": off,
       "unicorn/switch-case-braces": off,
+    },
+  },
+  {
+    files: ["**/*.test.ts"],
+    rules: {
+      // a suite callback holds all of its tests, so it grows with every test added
+      "max-lines-per-function": off,
     },
   },
 ]);
