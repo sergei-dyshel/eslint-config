@@ -33,6 +33,7 @@ export default defineConfig([
       // @ts-ignore
       // eslintPluginExportScope.configs.flatConfigRecommended,
       importX.flatConfigs.recommended,
+      importX.flatConfigs.typescript,
       eslintPluginUnicorn.configs.recommended,
 
       // prettier must be last one because it disables conflicting rules from other plugins
@@ -159,14 +160,6 @@ export default defineConfig([
       // we are re-exporting a lot in qcfg-js-node
       "import-x/export": off,
 
-      /**
-       * TypeScript reports a missing export itself, while this rule reports type-only exports as
-       * missing and checks a workspace package against its build output.
-       *
-       * TODO: extend `importX.flatConfigs.typescript`, which turns this rule off and lets the
-       * plugin resolve TypeScript files through `eslint-import-resolver-typescript`.
-       */
-      "import-x/named": off,
       "import-x/no-duplicates": off,
       "import-x/no-unresolved": off,
 
