@@ -2,8 +2,8 @@
 
 import eslint from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
-import eslintImportPlugin from "eslint-plugin-import";
 import eslintPluginImportAccess from "eslint-plugin-import-access/flat-config";
+import { importX } from "eslint-plugin-import-x";
 import jsdoc from "eslint-plugin-jsdoc";
 import "eslint-plugin-only-warn";
 import eslintPluginUnicorn from "eslint-plugin-unicorn";
@@ -32,7 +32,7 @@ export default defineConfig([
       jsdoc.configs["flat/recommended-typescript"],
       // @ts-ignore
       // eslintPluginExportScope.configs.flatConfigRecommended,
-      eslintImportPlugin.flatConfigs.recommended,
+      importX.flatConfigs.recommended,
       eslintPluginUnicorn.configs.recommended,
 
       // prettier must be last one because it disables conflicting rules from other plugins
@@ -153,22 +153,22 @@ export default defineConfig([
       "jsdoc/tag-lines": [warn, "never", { startLines: 1 }],
 
       // ──────────────────────────────────────────────────────────
-      // import
+      // import-x
       // ──────────────────────────────────────────────────────────
 
       // we are re-exporting a lot in qcfg-js-node
-      "import/export": off,
+      "import-x/export": off,
 
       /**
        * TypeScript reports a missing export itself, while this rule reports type-only exports as
        * missing and checks a workspace package against its build output.
        *
-       * TODO: extend `eslintImportPlugin.flatConfigs.typescript`, which turns this rule off and
-       * lets the plugin resolve TypeScript files.
+       * TODO: extend `importX.flatConfigs.typescript`, which turns this rule off and lets the
+       * plugin resolve TypeScript files through `eslint-import-resolver-typescript`.
        */
-      "import/named": off,
-      "import/no-duplicates": off,
-      "import/no-unresolved": off,
+      "import-x/named": off,
+      "import-x/no-duplicates": off,
+      "import-x/no-unresolved": off,
 
       // ──────────────────────────────────────────────────────────
       // import-access
