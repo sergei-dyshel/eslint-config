@@ -20,6 +20,8 @@ This package defines the `lint`, `lint-fix` and `lint-rule` tasks in `mise.tasks
 
 Any change here affects linting across the entire monorepo. After modifying `index.js`, run `lint-all` from the monorepo root and verify no unexpected lint errors appear.
 
+**Turn a rule off for test files in the block of `index.js` whose `files` matches them, not with a disable directive in each test file.** One entry there covers the test files of every package, including those added later. A directive has to be repeated in every file the rule reports, and fails `lint` with `Unused eslint-disable directive` once its file stops violating the rule. Give the entry a comment saying why test files are exempt, e.g. that a `suite` callback holds every test of its suite.
+
 ## Enabling a new rule
 
 1. **Get the full scope in one run** with `mise run -c lint-all`. Without `-c` the first failing package aborts the rest, so the violation count looks far smaller than it is and fixing turns into several blind rounds — see [agents/tasks.md](../../agents/tasks.md#root-level-aggregation-tasks).
