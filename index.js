@@ -147,7 +147,27 @@ export default defineConfig([
       "jsdoc/check-param-names": [warn, { disableMissingParamChecks: true }],
       "jsdoc/check-tag-names": [warn, { definedTags: ["scopeDefault"] }],
       "jsdoc/no-undefined-types": warn,
-      "jsdoc/require-jsdoc": off,
+      "jsdoc/require-jsdoc": [
+        warn,
+        {
+          minLineCount: 30,
+          // the fixer inserts an empty JSDoc block, which passes the rule but documents nothing
+          enableFixer: false,
+          // the JSDoc of the class describes what its constructor creates
+          checkConstructors: false,
+          // `contexts` only adds checks, so the function declarations it narrows are off here
+          require: { FunctionDeclaration: false },
+          contexts: [
+            // entry points of commands and extensions, whose name says what they are
+            "FunctionDeclaration:not([id.name=/^(main|mainImpl|runCommand|activate)$/])",
+            /**
+             * An override is documented by the method it overrides, and a decorated method is a
+             * command handler, whose decorator gives the command its title.
+             */
+            "MethodDefinition:not([override=true]):not([decorators.length>0]) > FunctionExpression",
+          ],
+        },
+      ],
       "jsdoc/require-param": off,
       "jsdoc/require-param-description": off,
       "jsdoc/require-returns": off,
@@ -244,6 +264,8 @@ export default defineConfig([
     rules: {
       // a suite callback holds all of its tests, so it grows with every test added
       "max-lines-per-function": off,
+      // a suite or a test is described by its name
+      "jsdoc/require-jsdoc": off,
     },
   },
 ]);
