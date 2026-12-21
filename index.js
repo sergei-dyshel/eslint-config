@@ -70,6 +70,8 @@ export default defineConfig([
           ignoreOverrideMethods: true,
         },
       ],
+      // a switch counts once, whatever its number of cases
+      complexity: [warn, { max: 20, variant: "modified" }],
       "max-lines-per-function": [warn, { max: 100, skipBlankLines: true, skipComments: true }],
       "no-inner-declarations": off,
 
